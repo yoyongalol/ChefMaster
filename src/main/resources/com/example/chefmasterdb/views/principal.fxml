@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.scene.effect.DropShadow?>
+<BorderPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: #f6f9f6;"
+            xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.chefmasterdb.controller.PrincipalController">
+
+    <!-- Barra superior -->
+    <top>
+        <HBox spacing="15" style="-fx-background-color: linear-gradient(to right, #27ae60, #2ecc71); -fx-padding: 15;">
+            <children>
+                <Label text="ChefMaster" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="txtBuscar" prefWidth="250" promptText="Buscar recetas..."
+                           style="-fx-background-radius: 20; -fx-font-size: 14; -fx-padding: 6;"/>
+                <Button fx:id="btnBuscar" onAction="#buscarRecetas" text="Buscar"
+                        style="-fx-background-color: white; -fx-text-fill: #27ae60; -fx-font-weight: bold; -fx-background-radius: 20; -fx-cursor: hand;">
+                    <effect>
+                        <DropShadow radius="4" color="#1e8449"/>
+                    </effect>
+                </Button>
+            </children>
+        </HBox>
+    </top>
+
+    <!-- Menú lateral con filtros -->
+    <left>
+        <VBox fx:id="panelFiltros" prefWidth="220" spacing="20" style="-fx-background-color: #eafaf1; -fx-padding: 20; -fx-background-radius: 15;">
+            <children>
+                <Label text="Filtros" style="-fx-font-weight: bold; -fx-font-size: 18;"/>
+                <Label text="Categoría:" style="-fx-font-size: 14;"/>
+                <ComboBox fx:id="comboCategoria" prefWidth="180" style="-fx-background-radius: 10;"/>
+                <Label text="Dificultad:" style="-fx-font-size: 14;"/>
+                <ComboBox fx:id="comboDificultad" prefWidth="180" style="-fx-background-radius: 10;"/>
+                <Label fx:id="lblDuracion" text="Duración máx: 120 min" style="-fx-font-size: 14;"/>
+                <Slider fx:id="sliderDuracion" max="120" min="0" prefWidth="180" value="120"/>
+                <Region/>
+                <Button fx:id="btnPerfil" onAction="#abrirPerfil" text="Mi Perfil" prefHeight="40" prefWidth="180"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-background-radius: 12; -fx-cursor: hand;">
+                    <effect>
+                        <DropShadow radius="4" color="#1e8449"/>
+                    </effect>
+                </Button>
+                <Button fx:id="btnMisRecetas" onAction="#abrirMisRecetas" text="Mis Recetas" prefHeight="40" prefWidth="180"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-background-radius: 12; -fx-cursor: hand;">
+                    <effect>
+                        <DropShadow radius="4" color="#1e8449"/>
+                    </effect>
+                </Button>
+                <Button fx:id="btnCrearReceta" onAction="#crearReceta" text="Añadir Receta" prefHeight="40" prefWidth="180"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-background-radius: 12; -fx-cursor: hand;">
+                    <effect>
+                        <DropShadow radius="4" color="#1e8449"/>
+                    </effect>
+                </Button>
+            </children>
+        </VBox>
+    </left>
+
+    <!-- Contenedor principal -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <content>
+                <FlowPane fx:id="contenedorRecetas" hgap="20" vgap="20" style="-fx-background-color: transparent; -fx-padding: 20;">
+                    <!-- Las tarjetas de recetas se generarán dinámicamente -->
+                </FlowPane>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

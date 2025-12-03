@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<connection>
+    <profile>mariadb</profile>
+    <url>jdbc:mariadb://localhost:3306/chefmasterdb?serverTimezone=UTC</url>
+    <user>root</user>
+    <password></password>
+</connection>
+
+

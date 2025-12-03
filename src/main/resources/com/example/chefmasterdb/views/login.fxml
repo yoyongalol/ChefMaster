@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefWidth="450" prefHeight="400"
+            xmlns="http://javafx.com/javafx/20"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.chefmasterdb.controller.LoginController"
+            style="-fx-background-color: linear-gradient(to bottom right, #dff0d8, #a8e6a2);">
+
+    <!-- Panel glassmorphism -->
+    <StackPane fx:id="panelLogin" AnchorPane.topAnchor="50" AnchorPane.bottomAnchor="50" AnchorPane.leftAnchor="50" AnchorPane.rightAnchor="50"
+               style="-fx-background-color: rgba(255, 255, 255, 0.25); -fx-background-radius: 20; -fx-padding: 40; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 20,0,0,5);">
+        <VBox spacing="20" alignment="CENTER">
+
+            <!-- Títulos -->
+            <Label text="ChefMaster" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #1b5e20;"/>
+            <Label text="Iniciar sesión" style="-fx-font-size: 18px; -fx-text-fill: #2e7d32;"/>
+
+            <!-- Campos de entrada -->
+            <TextField fx:id="txtEmail" promptText="Correo electrónico" prefWidth="320"
+                       style="-fx-background-radius: 15; -fx-border-radius: 15; -fx-border-color: rgba(46,125,50,0.8); -fx-border-width: 1.5; -fx-padding: 10; -fx-background-insets: 0; -fx-focus-color: #66bb6a; -fx-faint-focus-color: transparent;"/>
+            <PasswordField fx:id="txtPassword" promptText="Contraseña" prefWidth="320"
+                           style="-fx-background-radius: 15; -fx-border-radius: 15; -fx-border-color: rgba(46,125,50,0.8); -fx-border-width: 1.5; -fx-padding: 10; -fx-background-insets: 0; -fx-focus-color: #66bb6a; -fx-faint-focus-color: transparent;"/>
+
+            <!-- Botón -->
+            <Button fx:id="btnLogin" text="Iniciar sesión" onAction="#login" prefWidth="200"
+                    style="-fx-background-color: #2e7d32; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 15; -fx-cursor: hand;">
+                <effect>
+                    <DropShadow fx:id="btnShadow" radius="10" color="#1b5e20"/>
+                </effect>
+            </Button>
+
+            <!-- Hipervínculo -->
+            <Hyperlink text="¿No tienes cuenta? Regístrate aquí" onAction="#abrirRegistro"
+                       style="-fx-text-fill: #388e3c; -fx-font-size: 13px;"/>
+        </VBox>
+    </StackPane>
+</AnchorPane>

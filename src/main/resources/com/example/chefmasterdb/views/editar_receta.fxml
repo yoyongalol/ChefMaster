@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.chefmasterdb.controller.EditarRecetaController"
+      spacing="10"
+      style="-fx-background-color: #f9f9f9;">
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+
+    <!-- Nombre de la receta -->
+    <Label text="Nombre de la receta:" style="-fx-font-weight: bold;"/>
+    <TextField fx:id="txtNombre" promptText="Escribe el nombre"/>
+
+    <!-- Categoría y dificultad -->
+    <HBox spacing="10">
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Categoría:" style="-fx-font-weight: bold;"/>
+            <ComboBox fx:id="comboCategoria" promptText="Selecciona categoría"/>
+        </VBox>
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Dificultad:" style="-fx-font-weight: bold;"/>
+            <ComboBox fx:id="comboDificultad" promptText="Selecciona dificultad"/>
+        </VBox>
+    </HBox>
+
+    <!-- Duración -->
+    <VBox spacing="5">
+        <Label fx:id="lblDuracion" text="Duración: 0 min" style="-fx-font-weight: bold;"/>
+        <Slider fx:id="sliderDuracion" min="0" max="120" blockIncrement="5" showTickMarks="true" showTickLabels="true"/>
+    </VBox>
+
+    <!-- Instrucciones -->
+    <Label text="Instrucciones:" style="-fx-font-weight: bold;"/>
+    <TextArea fx:id="txtInstrucciones" promptText="Escribe las instrucciones" wrapText="true" prefRowCount="5"/>
+
+    <!-- Ingredientes -->
+    <Label text="Ingredientes:" style="-fx-font-weight: bold;"/>
+    <ListView fx:id="listaIngredientes" prefHeight="100"/>
+    <HBox spacing="5">
+        <TextField fx:id="txtNuevoIngrediente" promptText="Nuevo ingrediente" HBox.hgrow="ALWAYS"/>
+        <Button text="Agregar" onAction="#agregarIngrediente"/>
+        <Button text="Quitar" onAction="#quitarIngrediente"/>
+    </HBox>
+
+    <!-- Botones Guardar/Cancelar -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Guardar" style="-fx-background-color: #27ae60; -fx-text-fill: white;" onAction="#guardarReceta"/>
+        <Button text="Cancelar" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" onAction="#cancelar"/>
+    </HBox>
+
+</VBox>

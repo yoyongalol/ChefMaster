@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.chefmasterdb.controller.EditarRecetaController"
+      spacing="10" padding="20">
+
+    <Label text="Editar receta" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <TextField fx:id="txtNombre"/>
+    <TextArea fx:id="txtInstrucciones"/>
+    <TextField fx:id="txtTiempo"/>
+    <ComboBox fx:id="cbDificultad"/>
+
+    <Button text="Guardar cambios" onAction="#guardarReceta"/>
+
+</VBox>

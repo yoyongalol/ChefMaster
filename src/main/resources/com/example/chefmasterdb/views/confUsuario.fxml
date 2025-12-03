@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" alignment="TOP_CENTER"
+      xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.chefmasterdb.controller.ConfUsuarioController"
+      style="-fx-padding: 20; -fx-background-color: white;">
+
+    <Label text="Mi Perfil" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+    <TextField fx:id="txtNombre" promptText="Nombre"/>
+    <TextField fx:id="txtEmail" promptText="Email"/>
+    <PasswordField fx:id="txtPassword" promptText="Contraseña nueva (opcional)"/>
+
+    <HBox spacing="10">
+        <Button text="Guardar cambios" onAction="#guardarCambios"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+
+        <Button text="Cerrar sesión" onAction="#cerrarSesion"
+                style="-fx-background-color: #c0392b; -fx-text-fill: white;"/>
+    </HBox>
+
+</VBox>

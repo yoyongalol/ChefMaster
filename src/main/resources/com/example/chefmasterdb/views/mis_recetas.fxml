@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane fx:controller="com.example.chefmasterdb.controller.MisRecetasController"
+            xmlns:fx="http://javafx.com/fxml/1">
+
+    <!-- Botón arriba -->
+    <VBox prefWidth="800" spacing="10" AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10">
+        <Button text="Añadir receta" fx:id="btnAgregar" onAction="#abrirCrearReceta"
+                style="-fx-background-color: #62a3ff; -fx-text-fill: white;"/>
+    </VBox>
+
+    <!-- Contenedor de tarjetas -->
+    <FlowPane fx:id="contenedorRecetas" prefWidth="800" prefHeight="600"
+              hgap="15" vgap="15"
+              AnchorPane.topAnchor="60"
+              AnchorPane.leftAnchor="10">
+    </FlowPane>
+
+</AnchorPane>

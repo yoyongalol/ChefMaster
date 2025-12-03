@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.chefmasterdb.controller.DetalleRecetaController"
+      spacing="10">
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <Label fx:id="lblNombre" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+    <Label fx:id="lblCategoria"/>
+    <Label fx:id="lblDificultad"/>
+    <Label fx:id="lblDuracion"/>
+
+    <Label text="Ingredientes:" style="-fx-font-weight: bold;"/>
+    <TextArea fx:id="txtIngredientes" editable="false" wrapText="true"/>
+
+    <Label text="Instrucciones:" style="-fx-font-weight: bold;"/>
+    <TextArea fx:id="txtInstrucciones" editable="false" wrapText="true"/>
+
+    <!-- HBox con los 3 botones -->
+    <HBox spacing="10">
+        <Button text="Editar receta" onAction="#editarReceta"/>
+
+        <Button text="Eliminar" style="-fx-background-color: #d22; -fx-text-fill: white;"
+                onAction="#eliminarReceta"/>
+
+        <Button text="Cerrar" onAction="#cerrar"/>
+    </HBox>
+
+</VBox>
